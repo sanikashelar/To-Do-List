@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f7fc">
+  <meta name="description" content="A simple, responsive to-do list that saves your tasks in your browser.">
+  <title>Daylist | To-Do List</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Daylist home">
+        <span class="brand-icon" aria-hidden="true">✓</span>
+        <span>daylist<span class="brand-dot">.</span></span>
+      </a>
+      <p class="today-label" id="today-label"></p>
+    </div>
+  </header>
+
+  <main class="container app-main" id="top">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A FRESH START</p>
+        <h1>Your day,<br><span>in order.</span></h1>
+        <p class="welcome-copy">Turn today's intentions into tomorrow's progress, one small win at a time.</p>
+      </div>
+      <aside class="progress-card" aria-label="Today's progress">
+        <div class="progress-top">
+          <span class="progress-icon" aria-hidden="true">✦</span>
+          <span class="progress-label">TODAY'S PROGRESS</span>
+        </div>
+        <p class="progress-number"><span id="completed-count">0</span><span class="progress-divider"> / </span><span id="total-count">0</span></p>
+        <p class="progress-caption">tasks completed</p>
+        <div class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="task-panel" aria-labelledby="task-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR LIST</p>
+          <h2 id="task-heading">Tasks to focus on</h2>
+        </div>
+        <span class="task-count" id="task-count">0 tasks</span>
+      </div>
+
+      <form class="add-form" id="add-form" novalidate>
+        <div class="task-input-field">
+          <label class="sr-only" for="task-input">Add a task</label>
+          <span class="add-icon" aria-hidden="true">+</span>
+          <input id="task-input" name="task" type="text" maxlength="120" placeholder="Enter your task" autocomplete="off" aria-describedby="form-message">
+        </div>
+        <label class="schedule-field" for="task-date">
+          <span>Due date <small>optional</small></span>
+          <input id="task-date" name="dueDate" type="date" max="2030-12-31">
+        </label>
+        <label class="schedule-field" for="task-time">
+          <span>Time <small>optional</small></span>
+          <input id="task-time" name="dueTime" type="time">
+        </label>
+        <label class="schedule-field" for="task-category">
+          <span>Category</span>
+          <select id="task-category" name="category">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="study">Study</option>
+          </select>
+        </label>
+        <label class="schedule-field" for="task-priority">
+          <span>Priority</span>
+          <select id="task-priority" name="priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+      <p class="form-message" id="form-message" aria-live="polite"></p>
+
+      <div class="list-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-filter-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active <span id="active-filter-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed <span id="completed-filter-count">0</span></button>
+        </div>
+        <div class="task-tools">
+          <label class="task-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search tasks</span>
+            <input id="task-search" type="search" placeholder="Search tasks..." autocomplete="off">
+          </label>
+          <label class="toolbar-select">
+            <span class="sr-only">Filter by category</span>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+            </select>
+          </label>
+          <label class="toolbar-select">
+            <span class="sr-only">Sort tasks</span>
+            <select id="sort-select">
+              <option value="newest">Newest first</option>
+              <option value="due-date">Due date</option>
+              <option value="priority">Priority</option>
+            </select>
+          </label>
+          <button class="clear-button" id="clear-completed" type="button" disabled>Clear completed</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Your tasks"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">✧</span>
+        <p class="empty-title">Your list is clear.</p>
+        <p class="empty-copy">Add a task above and make today count.</p>
+      </div>
+      <p class="storage-note"><span class="storage-dot" aria-hidden="true"></span> Your tasks are saved privately in this browser.</p>
+    </section>
+
+    <p class="app-message" id="app-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Daylist</span>
+      <span>Small steps. Good momentum.</span>
+    </div>
+  </footer>
+</body>
+</html>
